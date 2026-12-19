@@ -65,7 +65,7 @@ export default function InventoryPage(){
  const productById=useMemo(()=>new Map(products.map(p=>[p.id,p])),[products]);
  const filteredProducts=useMemo(()=>products.filter(p=>`${p.name} ${p.category}`.toLowerCase().includes(productSearch.toLowerCase())).slice(0,80),[products,productSearch]);
  const openAdd=()=>{setEditing(null);setForm(empty);setProductSearch("");setMessage("");setModalError("");setOpen(true)};
- const openEdit=(i:InventoryItem)=>{setEditing(i.id);setModalError("");setProductSearch("");setForm({name:i.name,category:i.category,unit:i.unit,quantity:String(i.quantity),reorder_level:String(i.reorder_level),unit_cost:String(i.unit_cost||0),product_id:i.product_id||"",product_ids:i.product_ids||[]});setOpen(true)};
+ const openEdit=(i:InventoryItem)=>{setEditing(i.id);setModalError("");setProductSearch("");setForm({name:i.name,category:i.category,unit:i.unit,quantity:String(i.quantity),reorder_level:String(i.reorder_level),unit_cost:String(i.unit_cost||0),density_g_per_ml:String(i.density_g_per_ml??""),product_id:i.product_id||"",product_ids:i.product_ids||[]});setOpen(true)};
  const closeModal=()=>{if(!saving)setOpen(false)};
  const save=async()=>{
  const name=form.name.trim(),category=form.category.trim(),quantity=Number(form.quantity),reorder=Number(form.reorder_level),unitCost=Number(form.unit_cost),density=form.density_g_per_ml.trim()===""?null:Number(form.density_g_per_ml);
