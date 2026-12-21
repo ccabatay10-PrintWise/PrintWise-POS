@@ -154,7 +154,7 @@ export default function POSPage() {
       }
     };
     void pollNewMenuOrders();
-    const timer = window.setInterval(pollNewMenuOrders, 5000);
+    const timer = window.setInterval(pollNewMenuOrders, 30000);
     return () => { cancelled = true; window.clearInterval(timer); };
   }, [user]);
 
